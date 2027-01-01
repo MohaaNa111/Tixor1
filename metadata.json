@@ -1,0 +1,6 @@
+{
+  "name": "Tixora",
+  "description": "Your Discord Support, Reimagined. Enterprise ticket platform, multi-bot system, Bot Studio, AI assistant, simple TXC economy, custom emoji manager, and owner control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

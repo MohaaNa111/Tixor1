@@ -1,0 +1,31 @@
+services:
+  tixora:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tixora-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      APP_URL: "${APP_URL}"
+      DISCORD_CLIENT_ID: "${DISCORD_CLIENT_ID}"
+      DISCORD_CLIENT_SECRET: "${DISCORD_CLIENT_SECRET}"
+      MAIN_BOT_TOKEN: "${MAIN_BOT_TOKEN}"
+      OWNER_ID: "${OWNER_ID}"
+      SESSION_SECRET: "${SESSION_SECRET}"
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+    volumes:
+      - tixora_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  tixora_data:

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net: Tixora enforces Discord OAuth2 auth, OWNER_ID RBAC,
+    // AES-256-GCM bot token encryption, and atomic TXC transactions strictly on its backend server.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}

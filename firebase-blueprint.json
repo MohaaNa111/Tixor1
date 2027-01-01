@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "PlatformStatus": {
+      "title": "Platform Status",
+      "description": "Public read-only platform health snapshot synced without PII or secrets.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/test/connection": {
+      "schema": { "$ref": "PlatformStatus" },
+      "description": "Connectivity verification document."
+    }
+  }
+}
